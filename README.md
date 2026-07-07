@@ -1,0 +1,65 @@
+# ghostty-default.nvim
+
+A Neovim colorscheme derived from the XML theme file in this directory.
+
+## Install
+
+If your lazy.nvim config imports plugin spec files from `lua/plugins`, add this file:
+
+```lua
+-- ~/.config/nvim/lua/plugins/ghostty-default.lua
+return {
+  {
+    "rhettjay/ghostty-default.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("ghostty_default")
+    end,
+  },
+}
+```
+
+## Configure
+
+```lua
+require("ghostty_default").setup({
+  transparent = false,
+  terminal_colors = true,
+  styles = {
+    comments = { italic = true },
+    functions = {},
+    keywords = {},
+    variables = {},
+  },
+})
+
+vim.cmd.colorscheme("ghostty-default")
+```
+
+The palette is available to other plugins:
+
+```lua
+local colors = require("ghostty_default").palette()
+```
+
+Configuration directly in the import:
+```lua
+return {
+  {
+    "rhettjay/ghostty-default.nvim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("ghostty_default").setup({
+        transparent = false,
+        terminal_colors = true,
+      })
+
+      vim.cmd.colorscheme("ghostty-default")
+    end,
+  },
+}
+```
+
+
